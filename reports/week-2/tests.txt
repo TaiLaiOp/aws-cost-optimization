@@ -1,0 +1,15 @@
+test_scope_and_attachments (test_inventory.Inventory.test_scope_and_attachments) ... ok
+test_snapshot_dependencies (test_inventory.Inventory.test_snapshot_dependencies) ... ok
+test_demo_and_control (test_lab.Lab.test_demo_and_control) ... ok
+test_existing_rules_preserved (test_lab.Lab.test_existing_rules_preserved) ... ok
+test_zip_root (test_lab.Lab.test_zip_root) ... ok
+test_pagination_partial_and_json (test_lambda.Lambda.test_pagination_partial_and_json) ... ok
+test_upload_failure_propagates (test_lambda.Lambda.test_upload_failure_propagates) ... ok
+test_low_load (test_rightsizing.Rightsizing.test_low_load) ... ok
+test_sparse (test_rightsizing.Rightsizing.test_sparse) ... ok
+test_spike_or_no_credit (test_rightsizing.Rightsizing.test_spike_or_no_credit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.649s
+
+OK
