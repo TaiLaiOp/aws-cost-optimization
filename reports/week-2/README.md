@@ -48,16 +48,8 @@ Trước khi cấu hình, bucket chưa có rule. S3 xác nhận `week-2-demo-onl
 
 Bốn trong 168 khung giờ có đủ dữ liệu. CPU trung bình 0,365% và đỉnh 0,643% trong mẫu. **Giữ t3.micro** vì chưa đo RAM và chưa biết mức tải cao điểm. Chi phí EC2 và gp3 ước tính 8,312 USD cho tháng chuẩn 730 giờ. Nếu chỉ bỏ ổ 1 GiB sau xác minh, tổng còn 8,232 USD. Đây là ước tính theo cấu hình, chưa có khoản tiết kiệm thực nhận. [Chi tiết cách tính và tiêu chí thử t3.nano](analysis.md).
 
-## Minh chứng kiểm thử cục bộ
-
-![Mười kiểm thử đạt với AWS API mô phỏng](tests.png)
-
-Bộ kiểm thử gồm cả phân trang, lỗi quyền đọc volume, lỗi ghi S3, dữ liệu thưa, tải đột biến, hết CPU credit, cấu trúc ZIP và bảo toàn Lifecycle hiện có. Hai ảnh Console gốc được lưu riêng vì hiển thị thông tin tài khoản Lab.
-
 ## Việc tiếp theo
 
 - Đưa mẫu vào prefix thử và mẫu đối chứng ra ngoài prefix, lưu thời điểm tạo và kiểm tra lại sau hạn.
 - Đo tải HTTP, RAM, tỷ lệ lỗi và p95 trước khi thử kích cỡ nhỏ hơn. Rà soát phụ thuộc của ổ thử với người quản lý dữ liệu.
 - Lên lịch quét theo kế hoạch tuần 3 và đối chiếu Cost Explorer nếu Lab cho phép.
-
-Codex hỗ trợ viết mã, chạy kiểm thử, thao tác Console, tổng hợp dữ liệu và soạn báo cáo. Các ngưỡng đánh giá là giả định của đồ án.
