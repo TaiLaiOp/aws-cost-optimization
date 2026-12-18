@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-12-18T05:09:37.152749+00:00",
+  "region": "us-east-1",
+  "scope": {
+    "Project": "CostOptimization",
+    "Owner": "25110271"
+  },
+  "key": "resource-inventory/2026/12/18/[redacted].json",
+  "counts": {
+    "ec2": 1,
+    "ebs": 2,
+    "eip": 0,
+    "snapshots": 0,
+    "unused_ebs": 1,
+    "unassociated_eip": 0,
+    "review_snapshots": 0
+  },
+  "errors": {},
+  "status": "ok",
+  "resources": {
+    "ec2": [
+      {
+        "id": "ec2-demo",
+        "type": "t3.micro",
+        "state": "running",
+        "rightsizing": {
+          "start": "2026-12-11T05:00:00+00:00",
+          "end": "2026-12-18T05:00:00+00:00",
+          "period_seconds": 3600,
+          "CPUUtilization": {
+            "hours": 4,
+            "Average": 0.36493227752049173,
+            "Maximum": 0.6429096252755326
+          },
+          "NetworkIn": {
+            "hours": 4,
+            "Sum": 245390.0
+          },
+          "NetworkOut": {
+            "hours": 4,
+            "Sum": 207770.0
+          },
+          "CPUCreditBalance": {
+            "hours": 4,
+            "Minimum": 36.84082398333334
+          },
+          "common_hours": 4,
+          "decision": "insufficient_data"
+        }
+      }
+    ],
+    "ebs": [
+      {
+        "id": "volume-1",
+        "gib": 8,
+        "type": "gp3",
+        "state": "in-use",
+        "unused": false
+      },
+      {
+        "id": "volume-2",
+        "gib": 1,
+        "type": "gp3",
+        "state": "available",
+        "unused": true
+      }
+    ],
+    "eip": [],
+    "snapshots": []
+  }
+}
