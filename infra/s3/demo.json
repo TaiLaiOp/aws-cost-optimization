@@ -1,0 +1,6 @@
+{
+  "ID": "week-2-demo-only",
+  "Filter": {"Prefix": "demo-expire/week-2/"},
+  "Status": "Enabled",
+  "Expiration": {"Days": 1}
+}
