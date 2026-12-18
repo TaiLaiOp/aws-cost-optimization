@@ -34,8 +34,27 @@ Khi tạo instance Amazon Linux 2023, mở **Advanced details → User data** v�
 
 ## Kiểm tra Lambda trên Learner Lab
 
-[learner_lab_smoke_test.py](infra/lambda/learner_lab_smoke_test.py) là hàm chạy thử để xác nhận Lambda có thể gọi `DescribeInstances`. Hàm kiểm kê chính thức của đồ án sẽ nằm trong `src/resource_scanner/`.
+[learner_lab_smoke_test.py](infra/lambda/learner_lab_smoke_test.py) là hàm chạy thử để xác nhận Lambda có thể gọi `DescribeInstances`. Hàm kiểm kê chính thức của đồ án nằm trong `src/resource_scanner/`.
 
 1. Đưa tệp Python vào một hàm Lambda, đặt handler là `learner_lab_smoke_test.lambda_handler` và dùng execution role có quyền `ec2:DescribeInstances`.
 2. Chạy thử với sự kiện `{}`. Hàm truy vấn EC2 ở `us-east-1` và lọc theo tag `Project=CostOptimization`.
 3. Kiểm tra kết quả có `statusCode: 200` và trường `total_instances`. Giá trị `0` cho biết truy vấn thành công và bộ lọc trả về danh sách rỗng.
+
+## Tuần 2
+
+[Xem báo cáo và các commit](reports/week-2/README.md) · [Kết quả CloudWatch và chi phí](reports/week-2/analysis.md)
+
+Chạy từ thư mục gốc bằng PowerShell với Python 3.11 hoặc 3.12. Matplotlib chỉ dùng để xuất hình.
+
+```powershell
+python -m pip install boto3 matplotlib
+$env:PYTHONPATH = "src/resource_scanner;."
+python -m unittest discover -s tests -v
+python scripts/analysis_demo.py
+python scripts/evidence.py
+python scripts/lab.py package
+```
+
+Gói scanner.zip có handler `lambda_function.lambda_handler`. Sự kiện `{}` trả về thống kê. Dùng `{"details":true}` để xem chi tiết. Có thể cấu hình REPORT_BUCKET và OWNER. Kiểm tra trường errors khi status là partial vì số 0 có thể do thiếu quyền.
+
+Với thông tin xác thực Lab tạm thời ngoài repo, chạy `python scripts/lab.py check` trước. Lệnh `python scripts/lab.py deploy` thay mã hàm hiện có, đặt 60 giây và 256 MB, gọi thử và đọc lại JSON. Lệnh riêng `python scripts/lab.py lifecycle` kiểm tra rule và tạo hai mẫu dưới demo-expire/week-2/ và demo-control/. Ghi lại hai key để kiểm tra sau hạn và dọn mẫu đối chứng thủ công. Các lệnh này cần quyền tương ứng trên Lab.
