@@ -1,0 +1,78 @@
+{
+  "source": "synthetic",
+  "instance_type": "t3.micro",
+  "cases": {
+    "short_lab": {
+      "start": "2026-12-11T00:00:00+00:00",
+      "end": "2026-12-18T00:00:00+00:00",
+      "period_seconds": 3600,
+      "CPUUtilization": {
+        "hours": 6,
+        "Average": 2.0,
+        "Maximum": 12
+      },
+      "NetworkIn": {
+        "hours": 6,
+        "Sum": 6291456
+      },
+      "NetworkOut": {
+        "hours": 6,
+        "Sum": 6291456
+      },
+      "CPUCreditBalance": {
+        "hours": 6,
+        "Minimum": 15
+      },
+      "common_hours": 6,
+      "decision": "insufficient_data"
+    },
+    "low_load": {
+      "start": "2026-12-11T00:00:00+00:00",
+      "end": "2026-12-18T00:00:00+00:00",
+      "period_seconds": 3600,
+      "CPUUtilization": {
+        "hours": 168,
+        "Average": 2.0,
+        "Maximum": 12
+      },
+      "NetworkIn": {
+        "hours": 168,
+        "Sum": 176160768
+      },
+      "NetworkOut": {
+        "hours": 168,
+        "Sum": 176160768
+      },
+      "CPUCreditBalance": {
+        "hours": 168,
+        "Minimum": 15
+      },
+      "common_hours": 168,
+      "decision": "test_t3.nano_after_ram_network_latency_review"
+    },
+    "burst": {
+      "start": "2026-12-11T00:00:00+00:00",
+      "end": "2026-12-18T00:00:00+00:00",
+      "period_seconds": 3600,
+      "CPUUtilization": {
+        "hours": 168,
+        "Average": 2.0,
+        "Maximum": 85
+      },
+      "NetworkIn": {
+        "hours": 168,
+        "Sum": 176160768
+      },
+      "NetworkOut": {
+        "hours": 168,
+        "Sum": 176160768
+      },
+      "CPUCreditBalance": {
+        "hours": 168,
+        "Minimum": 15
+      },
+      "common_hours": 168,
+      "decision": "keep_and_monitor"
+    }
+  }
+}

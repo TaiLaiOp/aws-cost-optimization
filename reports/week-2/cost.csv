@@ -1,0 +1,4 @@
+scenario,hours,gp3_GiB,compute_USD,gp3_USD,total_USD,savings_USD
+baseline_micro,730,9,7.5920,0.72,8.3120,0.0000
+cleanup_micro,730,8,7.5920,0.64,8.2320,0.0800
+conditional_nano,730,8,3.7960,0.64,4.4360,3.8760
