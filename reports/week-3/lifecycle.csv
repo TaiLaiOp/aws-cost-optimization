@@ -1,0 +1,3 @@
+evidence_id,sample,object_key,size_bytes,last_modified_utc,last_modified_utc_plus_7,expiration_rule,expiration_utc,expiration_utc_plus_7,initial_state,verification_status
+W3-02,test,demo-expire/week-2/w3-test-20261222.txt,153,2026-12-22T16:26:28Z,2026-12-22T23:26:28+07:00,week-2-demo-only,2026-12-24T00:00:00Z,2026-12-24T07:00:00+07:00,present,Pending
+W3-03,control,demo-control/w3-test-20261222.txt,153,2026-12-22T16:34:17Z,2026-12-22T23:34:17+07:00,,,,present,Pending
