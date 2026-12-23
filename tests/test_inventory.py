@@ -29,4 +29,28 @@ class Inventory(unittest.TestCase):
         self.assertEqual(snapshot_status(s, [], [ami]), "ami_dependency")
         self.assertEqual(snapshot_status(s, [], None), "unknown")
         self.assertEqual(snapshot_status(s, [dict(VolumeId="v")], []), "source_present")
-        self.assertEqual(snapshot_status(s, [], []), "review_missing_source")
+        self.assertEqual(snapshot_status(s, [], []), "unknown")
+
+    def test_all_queries_scoped_and_dependencies_filtered(self):
+        ec2 = Mock()
+        ec2.can_paginate.return_value = False
+        tags = [dict(Key=k, Value=v) for k, v in SCOPE.items()]
+        ec2.describe_instances.return_value = {"Reservations": [
+            {"Instances": [{"Tags": tags[:1]}]}]}
+        ec2.describe_volumes.return_value = {"Volumes": [
+            dict(VolumeId="v", Tags=tags[1:])]}
+        ec2.describe_addresses.return_value = {"Addresses": [{"Tags": []}]}
+        ec2.describe_snapshots.return_value = {"Snapshots": [
+            dict(SnapshotId="s", VolumeId="v", State="completed", Tags=tags),
+            dict(Tags=tags[:1])]}
+        ec2.describe_images.return_value = {"Images": [
+            dict(Tags=tags[:1], BlockDeviceMappings=[dict(Ebs=dict(SnapshotId="s"))])]}
+        result = inventory(ec2, {})
+        for kind in ("instances", "volumes", "addresses", "snapshots", "images"):
+            args = getattr(ec2, "describe_" + kind).call_args.kwargs
+            self.assertEqual(args["Filters"], [
+                {"Name": "tag:Project", "Values": ["CostOptimization"]},
+                {"Name": "tag:Owner", "Values": ["25110271"]}])
+        for kind in ("ec2", "ebs", "eip"):
+            self.assertEqual(result[kind], [])
+        self.assertEqual([s["status"] for s in result["snapshots"]], ["unknown"])
