@@ -1,8 +1,8 @@
 # Tuần 3 — Kiểm chứng S3 Lifecycle
 
-**Ngày 22/12/2026 · Trạng thái `Pending`**
+**Ngày 25/12/2026 · Trạng thái `Verified` theo tiêu chí thử nghiệm**
 
-AWS Console cho thấy cả hai object đều tồn tại khi kiểm tra. Chỉ mẫu thử có thời điểm hết hạn, lúc **07:00 ngày 24/12/2026 (UTC+7)**. Chưa có quan sát sau mốc này để xác nhận S3 đã tự động xóa mẫu thử.
+Ngày 22/12, cả hai object đều tồn tại. Chỉ mẫu thử đủ điều kiện hết hạn lúc **07:00 ngày 24/12/2026 (UTC+7)**. Ngày 25/12, mẫu thử không còn trong danh sách S3 và mẫu đối chứng vẫn giữ nguyên thuộc tính. Người thực hiện xác nhận không xóa mẫu thử thủ công.
 
 ## Thiết kế thử nghiệm
 
@@ -22,10 +22,15 @@ Mục tiêu là kiểm tra quy tắc hết hạn có xóa đúng mẫu trong ph�
 | Expiration date (UTC+7) | 24/12/2026 07:00:00 | Không hiển thị (–) |
 | Expiration date (UTC) | 24/12/2026 00:00:00 | Không hiển thị (–) |
 
-[Dữ liệu quan sát ban đầu (CSV)](./lifecycle.csv) dùng thời gian ISO 8601. Cột Last modified ghi thời điểm sửa đổi cuối do S3 hiển thị khi kiểm tra sau khi tải lên. Các ô hết hạn trống tương ứng với dấu gạch ngang trên Console. Ảnh gốc W3-01 đến W3-03 được dành cho hồ sơ riêng.
+[Dữ liệu trước và sau hạn (CSV)](./lifecycle.csv) dùng thời gian ISO 8601. Last modified do S3 hiển thị. Ô hết hạn trống tương ứng với dấu gạch ngang trên Console. Ảnh gốc lưu trong hồ sơ riêng.
 
-## Kiểm chứng ngày 24–25/12/2026
+## Quan sát sau hạn ngày 25/12/2026
 
-1. Từ 07:00 ngày 24/12 (UTC+7), kiểm tra lại cả hai key trong cùng bucket. Ghi giờ quan sát và lưu ảnh W3-11 cho mẫu thử, W3-12 cho mẫu đối chứng. Không xóa thủ công hoặc tải đè hai mẫu.
-2. Chỉ ghi `Verified` khi xác nhận mẫu thử đã biến mất, mẫu đối chứng vẫn tồn tại và không có thao tác xóa thủ công. Ghi thời điểm quan sát riêng với thời điểm đủ điều kiện hết hạn.
-3. Nếu mẫu thử vẫn còn, giữ `Pending` và kiểm tra lại ngày 25/12. Nếu thiếu quyền truy cập hoặc mẫu đối chứng cũng biến mất, ghi rõ bất thường và chưa kết luận thử nghiệm thành công.
+| Ảnh | Giờ chụp (UTC+7) | Kết quả trên Console |
+|---|---|---|
+| W3-11 | 09:36:34 | Tiền tố cha `demo-expire/` hiển thị 0 object, không còn thấy `week-2/` hoặc mẫu thử. |
+| W3-12 | 09:37:26 | Mẫu đối chứng còn 153 B, Last modified và ETag khớp W3-03. Không hiển thị quy tắc hoặc ngày hết hạn. |
+
+Giờ quan sát lấy từ tên ảnh chụp trên máy. Kết quả phù hợp với quy tắc đã cấu hình. Không có nhật ký sự kiện xóa để xác định chính xác thời điểm S3 xử lý. Không quy đổi kết quả này thành tiết kiệm trên hóa đơn.
+
+Cùng ngày, [thử nghiệm EventBridge](./eventbridge.md) ghi nhận hai JSON mới trong `resource-inventory/`, ngoài tiền tố hết hạn. Chưa kiểm tra lại từng báo cáo cũ.
