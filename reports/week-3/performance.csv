@@ -1,0 +1,3 @@
+source,phase,start_utc,end_utc,duration_target_s,target_rps,concurrency_limit,peak_inflight,stop_reason,requests,successes,errors,error_pct,elapsed_s,actual_rps,outcomes,min_ms,avg_ms,p95_ms,max_ms
+ec2-demo,warmup,2026-12-25T03:14:03.103+00:00,2026-12-25T03:14:33.106+00:00,30,1,1,1,completed,30,30,0,0.0,30.000783,1.0,200:30,464.708,481.448,497.542,504.754
+ec2-demo,main,2026-12-25T03:15:35.761+00:00,2026-12-25T03:25:36.074+00:00,600,5,5,5,completed,2897,2897,0,0.0,600.313536,4.826,200:2897,462.703,490.075,551.168,1392.315
