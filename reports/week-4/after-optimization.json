@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-12-31T12:00:13.066808+00:00",
+  "request_id": "after-optimization",
+  "region": "us-east-1",
+  "scope": {
+    "Project": "CostOptimization",
+    "Owner": "student"
+  },
+  "key": "resource-inventory/2026/12/31/after-optimization.json",
+  "counts": {
+    "ec2": 1,
+    "ebs": 1,
+    "eip": 0,
+    "snapshots": 0,
+    "unused_ebs": 0,
+    "unassociated_eip": 0,
+    "review_snapshots": 0,
+    "unknown_snapshots": 0
+  },
+  "errors": {},
+  "status": "ok",
+  "resources": {
+    "ec2": [
+      {
+        "id": "ec2-demo",
+        "type": "t3.micro",
+        "state": "running",
+        "rightsizing": {
+          "start": "2026-12-24T12:00:00+00:00",
+          "end": "2026-12-31T12:00:00+00:00",
+          "period_seconds": 3600,
+          "CPUUtilization": {
+            "hours": 5,
+            "Average": 0.42209193348939483,
+            "Maximum": 1.8416666666666668
+          },
+          "NetworkIn": {
+            "hours": 5,
+            "Sum": 8321035.0
+          },
+          "NetworkOut": {
+            "hours": 5,
+            "Sum": 2332379.0
+          },
+          "CPUCreditBalance": {
+            "hours": 5,
+            "Minimum": 67.64182841666667
+          },
+          "common_hours": 5,
+          "decision": "insufficient_data"
+        }
+      }
+    ],
+    "ebs": [
+      {
+        "id": "ebs-8gib",
+        "gib": 8,
+        "type": "gp3",
+        "state": "in-use",
+        "unused": false
+      }
+    ],
+    "eip": [],
+    "snapshots": []
+  }
+}
