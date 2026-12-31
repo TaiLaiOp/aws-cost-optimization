@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiến trúc tối ưu chi phí AWS · Learner Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif&amp;display=swap">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f5f5; color: #2d3142; font: 16px/1.55 Geist, "Segoe UI", sans-serif; }
+main { max-width: 1400px; margin: 0 auto; padding: 20px 24px 40px; }
+h1.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 1280px; }
+.notes { margin: 16px 3.75% 0; padding-top: 20px; border-top: 1px solid #bfc0c0; display: grid; gap: 32px; grid-template-columns: 1.12fr 1.02fr 1fr; }
+h2 { font-size: 18px; margin: 0 0 6px; }
+p { margin: 0; color: #4f5d75; }
+code { font: .92em 'Geist Mono', Consolas, monospace; }
+@media(max-width: 850px) { main { padding-inline: 0; } .notes { grid-template-columns: 1fr; gap: 18px; } }
+@media print { @page { size: landscape; margin: 8mm; } main { padding: 0; } .diagram-container { overflow-x: visible; } svg { min-width: 0; } .notes { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="visually-hidden">Kiến trúc tối ưu chi phí AWS</h1>
+<div class="diagram-container" tabindex="0" aria-label="Sơ đồ kiến trúc. Trên màn hình nhỏ, cuộn ngang để xem toàn bộ hình.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="so-do-kien-truc-tuan-4-title so-do-kien-truc-tuan-4-desc">
+<title id="so-do-kien-truc-tuan-4-title">Kiến trúc tối ưu chi phí AWS</title>
+<desc id="so-do-kien-truc-tuan-4-desc">Lambda kiểm kê tài nguyên và lưu minh chứng để sinh viên quyết định giữ EC2, xóa ổ thử nghiệm rồi quét lại.</desc>
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 7,3 0,6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 7,3 0,6" fill="#bf4520"/></marker>
+<marker id="arrow-link" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 7,3 0,6" fill="#2e5aa8"/></marker>
+<!-- AWS Architecture Icons, © Amazon Web Services. Source: https://aws.amazon.com/architecture/icons/ -->
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="48" y="29" font-size="12" font-family="'Geist Mono', Consolas, monospace" fill="#4f5d75" letter-spacing="1.4">TUẦN 4  /  31.12.2026</text>
+<text x="48" y="74" font-size="40" font-family="'Times New Roman', Georgia, serif" fill="#2d3142">Kiến trúc tối ưu chi phí AWS</text>
+<text x="1232" y="40" font-size="12" font-family="'Geist Mono', Consolas, monospace" fill="#4f5d75" text-anchor="end" letter-spacing="1">AWS LEARNER LAB</text>
+<text x="1232" y="64" font-size="14" font-family="Geist, 'Segoe UI', Arial, sans-serif" fill="#4f5d75" text-anchor="end">Vùng triển khai chính  ·  us-east-1</text>
+<line x1="48" y1="88" x2="1232" y2="88" stroke="#c4c8cf"/>
+
+<style>
+text{fill:#2d3142;font-family:Geist,'Segoe UI',Arial,sans-serif}
+text[font-size="40"]{font-family:'Instrument Serif','Times New Roman',serif}
+.tag{font:600 12px 'Geist Mono',Consolas,monospace;letter-spacing:1px;fill:#4f5d75}
+.name{font-size:19px;font-weight:600}
+.detail{font-size:15px;fill:#4f5d75}
+.focus{fill:#bf4520}
+</style>
+<g fill="none" stroke-width="2">
+<path d="M368 280 H508" stroke="#bf4520" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<path d="M368 368 H508" stroke="#4f5d75" marker-end="url(#arrow)"/>
+<path d="M668 244 V192" stroke="#2e5aa8" marker-end="url(#arrow-link)"/>
+<path d="M668 404 V456" stroke="#2e5aa8" marker-end="url(#arrow-link)"/>
+<path d="M828 280 H960" stroke="#4f5d75" marker-end="url(#arrow)"/>
+<path d="M828 368 H960" stroke="#4f5d75" marker-end="url(#arrow)"/>
+</g>
+<rect x="378" y="250" width="120" height="22" fill="#f5f5f5"/><text x="438" y="266" class="tag" text-anchor="middle">GỌI THEO LỊCH</text>
+<rect x="378" y="338" width="120" height="22" fill="#f5f5f5"/><text x="438" y="354" class="tag" text-anchor="middle">CHẠY TEST</text>
+<rect x="834" y="250" width="120" height="22" fill="#f5f5f5"/><text x="894" y="266" class="tag" text-anchor="middle">GHI JSON</text>
+<rect x="834" y="338" width="120" height="22" fill="#f5f5f5"/><text x="894" y="354" class="tag" text-anchor="middle">GHI LOG</text>
+<rect x="678" y="208" width="112" height="24" fill="#f5f5f5"/><text x="686" y="224" class="tag" text-anchor="start">KIỂM KÊ</text>
+<rect x="678" y="420" width="112" height="24" fill="#f5f5f5"/><text x="686" y="436" class="tag" text-anchor="start">ĐỌC CHỈ SỐ</text>
+<g><rect x="48" y="180" width="320" height="128" rx="6" fill="#f5f5f5"/><rect x="48" y="180" width="320" height="128" rx="6" fill="#ffffff" stroke="#8490a1" stroke-width="1.5"/><text x="68" y="206" class="tag" text-anchor="start">TỰ ĐỘNG  /  30.12</text>
+<text x="68" y="236" class="name" text-anchor="start">EventBridge Scheduler</text>
+<text x="68" y="262" class="detail" text-anchor="start">Mỗi 5 phút trong phiên thử</text>
+<text x="68" y="284" class="detail" text-anchor="start">Đã tắt sau hai lần quét</text>
+</g>
+<g><rect x="48" y="340" width="320" height="128" rx="6" fill="#f5f5f5"/><rect x="48" y="340" width="320" height="128" rx="6" fill="#ffffff" stroke="#8490a1" stroke-width="1.5"/><text x="68" y="366" class="tag" text-anchor="start">THỦ CÔNG  /  31.12</text>
+<text x="68" y="396" class="name" text-anchor="start">Lambda Test</text>
+<text x="68" y="422" class="detail" text-anchor="start">Sinh viên chạy trước và sau</text>
+<text x="68" y="444" class="detail" text-anchor="start">khi xóa volume thử nghiệm</text>
+</g>
+<g><rect x="456" y="108" width="424" height="84" rx="6" fill="#f5f5f5"/><rect x="456" y="108" width="424" height="84" rx="6" fill="#ffffff" stroke="#8490a1" stroke-width="1.5"/><text x="476" y="140" class="name" text-anchor="start">Amazon EC2 · API kiểm kê</text>
+<text x="476" y="166" class="detail" text-anchor="start">EC2, EBS, Elastic IP và snapshot</text>
+</g>
+<g><rect x="508" y="244" width="320" height="160" rx="6" fill="#f5f5f5"/><rect x="508" y="244" width="320" height="160" rx="6" fill="#fbece6" stroke="#bf4520" stroke-width="1.5"/><text x="528" y="270" class="tag focus" text-anchor="start">PYTHON 3.12  /  LABROLE</text>
+<text x="528" y="300" class="name" text-anchor="start">AWS Lambda</text>
+<text x="528" y="326" class="detail" text-anchor="start">Lọc theo Project và Owner</text>
+<text x="528" y="348" class="detail" text-anchor="start">Tìm volume chưa gắn</text>
+<text x="528" y="370" class="detail" text-anchor="start">Đánh giá cấu hình EC2</text>
+</g>
+<g><rect x="456" y="456" width="424" height="84" rx="6" fill="#f5f5f5"/><rect x="456" y="456" width="424" height="84" rx="6" fill="#ffffff" stroke="#8490a1" stroke-width="1.5"/><text x="476" y="488" class="name" text-anchor="start">CloudWatch Metrics</text>
+<text x="476" y="514" class="detail" text-anchor="start">CPU, lưu lượng mạng và CPU credit · 7 ngày</text>
+</g>
+<g><rect x="960" y="180" width="272" height="128" rx="6" fill="#f5f5f5"/><rect x="960" y="180" width="272" height="128" rx="6" fill="#ffffff" stroke="#8490a1" stroke-width="1.5"/><text x="980" y="206" class="tag" text-anchor="start">LƯU BÁO CÁO</text>
+<text x="980" y="236" class="name" text-anchor="start">Amazon S3</text>
+<text x="980" y="262" class="detail" text-anchor="start">resource-inventory/</text>
+<text x="980" y="284" class="detail" text-anchor="start">Tên tệp theo Request ID</text>
+</g>
+<g><rect x="960" y="340" width="272" height="128" rx="6" fill="#f5f5f5"/><rect x="960" y="340" width="272" height="128" rx="6" fill="#ffffff" stroke="#8490a1" stroke-width="1.5"/><text x="980" y="366" class="tag" text-anchor="start">ĐỐI CHIẾU</text>
+<text x="980" y="396" class="name" text-anchor="start">CloudWatch Logs</text>
+<text x="980" y="422" class="detail" text-anchor="start">Request ID, trạng thái quét</text>
+<text x="980" y="444" class="detail" text-anchor="start">và kết quả xuất báo cáo</text>
+</g>
+<path d="M48 560 H1232" stroke="#bfc0c0"/><text x="48" y="588" class="tag focus" text-anchor="start">QUYẾT ĐỊNH CỦA SINH VIÊN</text>
+<text x="48" y="618" class="name" text-anchor="start">Xóa ổ thử 1 GiB, giữ ổ gốc 8 GiB</text>
+<text x="48" y="644" class="detail" text-anchor="start">Giữ t3.micro vì chỉ 5/168 giờ có đủ chỉ số.</text>
+<text x="540" y="588" class="tag" text-anchor="start">COST EXPLORER</text>
+<text x="540" y="618" class="name" text-anchor="start">0,4671 USD cho gp3</text>
+<text x="540" y="644" class="detail" text-anchor="start">Theo bản xuất ngày 31/12.</text>
+<text x="872" y="588" class="tag" text-anchor="start">AWS PRICING CALCULATOR</text>
+<text x="872" y="618" class="name" text-anchor="start">Dự kiến giảm 0,08 USD/tháng</text>
+<text x="872" y="644" class="detail" text-anchor="start">Cùng một máy chạy 730 giờ/tháng.</text>
+<path d="M48 688 h40" stroke="#bf4520" stroke-width="2" stroke-dasharray="5,4"/><text x="100" y="693" class="detail" text-anchor="start">Gọi bất đồng bộ</text>
+<path d="M456 688 h40" stroke="#2e5aa8" stroke-width="2" stroke-dasharray="none"/><text x="508" y="693" class="detail" text-anchor="start">Truy vấn API</text>
+<path d="M872 688 h40" stroke="#4f5d75" stroke-width="2" stroke-dasharray="none"/><text x="924" y="693" class="detail" text-anchor="start">Chạy thử hoặc ghi kết quả</text>
+</svg></div>
+<section class="notes" aria-label="Minh chứng">
+<div><h2>Đối chiếu lần chạy</h2><p>Hai lần gọi theo lịch đều có Request ID khớp tên tệp trên S3. Quy tắc Lifecycle chỉ áp dụng cho mẫu trong <code>demo-expire/week-2/</code>.</p></div>
+<div><h2>Kiểm tra trước khi xóa</h2><p>Em xác minh ID, thẻ và nhu cầu giữ dữ liệu rồi xóa thủ công volume thử nghiệm. Lần quét sau cho thấy ổ gốc vẫn gắn với máy.</p></div>
+<div><h2>Đọc số liệu chi phí</h2><p>Calculator so sánh 9 GB và 8 GB. Dữ liệu ngày 31/12 chưa đủ để xác nhận mức tiết kiệm thực tế trên hóa đơn.</p></div>
+</section></main></body></html>
