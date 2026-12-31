@@ -1,0 +1,3 @@
+scenario,region,instance,hours_month,gp3_gb,model_compute_usd_month,model_gp3_usd_month,model_total_usd_month,calculator_detail_usd_month,calculator_detail_usd_12mo,calculator_summary_usd_month,calculator_summary_usd_12mo
+before,us-east-1,t3.micro,730,9,7.5920,0.72,8.3120,8.312,99.74,8.31,99.72
+after,us-east-1,t3.micro,730,8,7.5920,0.64,8.2320,8.232,98.78,8.23,98.76
